@@ -6,6 +6,8 @@ Part of the [engineering portfolio index](https://github.com/lucianodias-eng-sun
 
 Coordinates several LLM providers working on shared resources: **exclusive leases**, **ordered fallback** and a **hash-chained audit log** in SQLite. Python standard library only.
 
+Tested in CI on Linux, macOS and Windows.
+
 ## Verify in two minutes
 
 ```bash
@@ -40,7 +42,7 @@ sequenceDiagram
 
 ## Run in a container
 
-Requires Python 3.10+ locally (CI runs 3.13), or Docker:
+Requires Python 3.11+ locally (CI runs 3.13), or Docker:
 
 ```bash
 docker compose run --rm --build demo   # the offline demo, no network
