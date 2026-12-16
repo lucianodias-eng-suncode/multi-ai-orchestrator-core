@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -t .
+      - run: python demo.py
+      - run: docker compose run --rm --build demo
+        if: runner.os == 'Linux'
+
+  download:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NAME: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish a zip named after the repository
+        run: |
+          git archive --format=zip --prefix="$NAME/" -o "$NAME.zip" HEAD
+          gh release delete download --yes --cleanup-tag || true
+          gh release create download "$NAME.zip" --target "$GITHUB_SHA" --latest \
+            --title "Download" --notes "Full copy of the main branch, rebuilt after every green CI run."
