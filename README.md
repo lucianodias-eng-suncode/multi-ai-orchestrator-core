@@ -67,3 +67,7 @@ Vendor adapters are deliberately not included, so the core has no SDK or API-key
 ## Limits
 
 One host, one database file. Multiple hosts need a networked coordinator. The hash chain does not detect a truncated tail unless the last hash is stored elsewhere.
+
+## Contact
+
+contact@digitalprojects.dev
