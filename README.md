@@ -35,6 +35,29 @@ sequenceDiagram
 
 Modules: `orchestrator/engine.py` (`Orchestrator`, `Task`, fallback and lease checks) and `orchestrator/store.py` (`Store`: `acquire`, `holds`, `release`, `record`, `verify_chain`, `report`).
 
+## Local Quick Demo
+
+**Project type:** a Python library (no website, no server). The demo is a script that runs offline with simulated providers: no API keys, no network.
+
+```bash
+python3 demo.py
+```
+
+Expected output:
+
+```text
+1) Fallback
+   secondary answered after the primary failed
+2) Exclusive lease
+   blocked: 'state.json' is leased by 'agent-a'
+3) Audit
+   resource=routes.json agent=primary attempts=1 successes=0
+   resource=routes.json agent=secondary attempts=1 successes=1
+   hash chain intact: True
+```
+
+It shows an ordered fallback after a simulated rate limit, a second worker blocked by an exclusive lease, and the audit report with a verified hash chain. Requires Python 3.11+.
+
 ## Run and verify locally
 
 Requires Python 3.11+ locally, or Docker. No API keys or cloud account needed.
