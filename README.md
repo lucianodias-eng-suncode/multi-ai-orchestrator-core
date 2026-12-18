@@ -73,6 +73,13 @@ One host, one database file. Multiple hosts need a networked coordinator. The ha
 - **Live demo:** none. It is a library; the offline demo (`demo.py`) is the demonstration.
 - **Not implemented yet:** a networked coordinator for several hosts, storing the last chain hash outside the database, adapters for specific model vendors.
 
+## Project documentation
+
+- [Architecture decisions](docs/adr/0001-key-architecture-decisions.md)
+- [Contributing](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Repository brief (PDF)](multi-ai-orchestrator-core-dec-2026.pdf)
+
 ## Contact
 
 contact@digitalprojects.dev
