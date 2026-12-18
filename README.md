@@ -1,27 +1,20 @@
 # Multi-AI Orchestrator Core
 
-[![CI](https://github.com/lucianodias-eng-suncode/multi-ai-orchestrator-core/actions/workflows/ci.yml/badge.svg)](https://github.com/lucianodias-eng-suncode/multi-ai-orchestrator-core/actions/workflows/ci.yml)
+**Coordinates several LLM providers on shared resources with exclusive leases, ordered fallback and a tamper-evident audit log. Python standard library, SQLite, Docker.**
 
-Part of the [engineering portfolio index](https://github.com/lucianodias-eng-suncode/suncode-portfolio). This repository is self-contained.
+[![CI](https://github.com/lucianodias-eng-suncode/multi-ai-orchestrator-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lucianodias-eng-suncode/multi-ai-orchestrator-core/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![python](https://img.shields.io/badge/python-%E2%89%A53.11-3776ab) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen) ![storage](https://img.shields.io/badge/storage-SQLite-003b57)
 
-Coordinates several LLM providers working on shared resources: **exclusive leases**, **ordered fallback** and a **hash-chained audit log** in SQLite. Python standard library only.
+Part of the [engineering portfolio index](https://github.com/lucianodias-eng-suncode/suncode-portfolio). This repository is self-contained. Tested in CI on Linux, macOS and Windows, on Python 3.13 and 3.14, plus a Docker run on Linux.
 
-Tested in CI on Linux, macOS and Windows.
+## Overview
 
-## Verify in two minutes
+- **Problem:** when several models or agents work on the same resource, two of them can write at once, a provider can fail mid-task, and nobody can prove afterwards what ran.
+- **Solution:** a lease per resource so only one worker proceeds, an ordered list of fallback providers, and an audit log where each row is chained to the previous one with SHA-256.
+- **Evidence, not claims:** the tests cover a lease race between processes, an expired lease that discards late output, and detection of an edited audit row. The demo runs offline with simulated providers.
 
-```bash
-git clone https://github.com/lucianodias-eng-suncode/multi-ai-orchestrator-core && cd multi-ai-orchestrator-core
-python3 -m unittest discover -s tests -t . && python3 demo.py
-```
+## Architecture and stack
 
-No API keys or cloud account needed.
-
-| Claim | Evidence |
-|---|---|
-| Only one process wins a lease | [`tests/test_orchestrator.py`](tests/test_orchestrator.py): `test_only_one_process_wins_the_lease` |
-| Late results are discarded | same file: `test_expired_lease_discards_output` |
-| Edited audit rows are detected | same file: `test_tampering_breaks_the_chain` |
+Python 3.11+ standard library only (CI runs 3.13 and 3.14), SQLite for leases and the audit log, a Dockerfile and `compose.yaml` for the demo. A provider is any `Callable[[str], str]`; vendor adapters are deliberately not included, so there is no SDK or API-key dependency.
 
 ```mermaid
 sequenceDiagram
@@ -40,15 +33,23 @@ sequenceDiagram
   O->>S: release
 ```
 
-## Run in a container
+Modules: `orchestrator/engine.py` (`Orchestrator`, `Task`, fallback and lease checks) and `orchestrator/store.py` (`Store`: `acquire`, `holds`, `release`, `record`, `verify_chain`, `report`).
 
-Requires Python 3.11+ locally (CI runs 3.13), or Docker:
+## Run and verify locally
+
+Requires Python 3.11+ locally, or Docker. No API keys or cloud account needed.
 
 ```bash
-docker compose run --rm --build demo   # the offline demo, no network
+git clone https://github.com/lucianodias-eng-suncode/multi-ai-orchestrator-core && cd multi-ai-orchestrator-core
+python3 -m unittest discover -s tests -t . && python3 demo.py
+docker compose run --rm --build demo   # the offline demo in a container, no network
 ```
 
-## Plugging in a real model
+| Claim | Evidence |
+|---|---|
+| Only one process wins a lease | [`tests/test_orchestrator.py`](tests/test_orchestrator.py): `test_only_one_process_wins_the_lease` |
+| Late results are discarded | same file: `test_expired_lease_discards_output` |
+| Edited audit rows are detected | same file: `test_tampering_breaks_the_chain` |
 
 A provider is any `Callable[[str], str]`:
 
@@ -58,15 +59,19 @@ engine.register("my-model", lambda prompt: client.generate(prompt))
 
 Vendor adapters are deliberately not included, so the core has no SDK or API-key dependency.
 
-## Design decisions
+## Security and governance
 
-- **Atomic check-and-set** with `BEGIN IMMEDIATE`, verified by a multi-process test.
-- **Tokenised leases with TTL**: only the holder releases, and a result arriving after expiry is discarded.
-- **Hash chain**: edited or removed rows are detected by `verify_chain()`.
+- No secrets, no network calls and no third-party packages in the core. The container image runs as `nobody`.
+- The audit log is tamper-evident, not tamper-proof: `verify_chain()` detects edited rows.
 
 ## Limits
 
 One host, one database file. Multiple hosts need a networked coordinator. The hash chain does not detect a truncated tail unless the last hash is stored elsewhere.
+
+## Demo and next steps
+
+- **Live demo:** none. It is a library; the offline demo (`demo.py`) is the demonstration.
+- **Not implemented yet:** a networked coordinator for several hosts, storing the last chain hash outside the database, adapters for specific model vendors.
 
 ## Contact
 
