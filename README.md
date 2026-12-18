@@ -6,6 +6,8 @@
 
 Part of the [engineering portfolio index](https://github.com/lucianodias-eng-suncode/suncode-portfolio). This repository is self-contained. Tested in CI on Linux, macOS and Windows, on Python 3.13 and 3.14, plus a Docker run on Linux.
 
+> Quick guide in English, French, Portuguese and Luxembourgish: [Markdown](docs/multi-ai-orchestrator-overview.md) · [PDF](docs/multi-ai-orchestrator-overview.pdf)
+
 ## Overview
 
 - **Problem:** when several models or agents work on the same resource, two of them can write at once, a provider can fail mid-task, and nobody can prove afterwards what ran.
