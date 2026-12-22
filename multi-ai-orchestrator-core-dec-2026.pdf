@@ -1,0 +1,312 @@
+%PDF-1.4
+%¿÷¢þ
+1 0 obj
+<< /PageMode /UseNone /Pages 3 0 R /Type /Catalog >>
+endobj
+2 0 obj
+<< /Author (L.G.D. / SUN CODE .dev Solutions) /CreationDate (D:20000101000000+00'00') /Creator (L.G.D. / SUN CODE .dev Solutions) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (L.G.D. / SUN CODE .dev Solutions) /Subject (Multi-AI Orchestrator Core: repository brief) /Title (Multi-AI Orchestrator Core repository brief) /Trapped /False >>
+endobj
+3 0 obj
+<< /Count 1 /Kids [ 4 0 R ] /Type /Pages >>
+endobj
+4 0 obj
+<< /Contents 5 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 3 0 R /Resources << /Font 6 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ] >> /Rotate 0 /Trans << >> /Type /Page >>
+endobj
+5 0 obj
+<< /Length 6317 >>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 62.69291 772.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 -3 Tm /F2 15 Tf 12 TL (Multi-AI Orchestrator Core: repository brief) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 751.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Links) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 736.3661 cm
+q
+BT 1 0 0 1 0 3 Tm 12.5 TL /F2 9.5 Tf 0 0 0 rg (Live:) Tj /F1 9.5 Tf ( none \(a library; the offline demo is the demonstration\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 723.8661 cm
+q
+BT 1 0 0 1 0 3 Tm 12.5 TL /F2 9.5 Tf 0 0 0 rg (Repository:) Tj /F1 9.5 Tf ( https://github.com/lucianodias-eng-suncode/multi-ai-orchestrator-core) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 711.3661 cm
+q
+BT 1 0 0 1 0 3 Tm 12.5 TL /F2 9.5 Tf 0 0 0 rg (CI:) Tj /F1 9.5 Tf ( https://github.com/lucianodias-eng-suncode/multi-ai-orchestrator-core/actions) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 686.3661 cm
+q
+BT 1 0 0 1 0 15.5 Tm 12.5 TL /F2 9.5 Tf 0 0 0 rg (Zip:) Tj /F1 9.5 Tf ( https://github.com/lucianodias-eng-suncode/multi-ai-orchestrator-core/releases/latest/download/multi-ai-orc) Tj  T* (hestrator-core.zip) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 665.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Pain) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 637.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 9.5 Tf 12.5 TL (When several models or agents work on the same resource, two of them can write at once, a provider can fail) Tj T* (midway, and nobody can prove afterwards what ran.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 616.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Solution) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 588.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 9.5 Tf 12.5 TL (An exclusive lease per resource, an ordered list of fallback providers and an audit log in SQLite where each row) Tj T* (is chained to the previous one with SHA-256. Python standard library only.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 567.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Pitch \(30 seconds\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 539.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 9.5 Tf 12.5 TL (Multi-AI Orchestrator Core: leases, fallback and a tamper-evident audit log for several LLM providers sharing a) Tj T* (resource. No third-party packages, no API keys, tested on three operating systems.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 518.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Interviewer questions) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 502.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (How is double work prevented?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 490.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (Leases are acquired with BEGIN IMMEDIATE in SQLite, so one writer wins. A test uses several processes.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 474.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (What if a provider answers after the lease expired?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 462.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (The result is discarded, LEASE_LOST is recorded and LeaseLost is raised.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 446.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (What if a provider fails?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 421.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 9.5 Tf 12.5 TL (The failure is recorded with the exception class name and the next provider runs. If all fail, AllProvidersFailed is) Tj T* (raised.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 406.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Does the hash chain prove integrity?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 381.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 15.5 Tm /F1 9.5 Tf 12.5 TL (It detects edited or removed rows. It cannot detect a truncated tail or a fully rewritten log unless the last hash is) Tj T* (stored elsewhere.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 365.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Can it run on several hosts?) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 353.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (No. One host and one database file; several hosts need a networked coordinator.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 332.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Audit pitch) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 316.8661 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL 0 0 0 rg (-) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 3 Tm /F1 9.5 Tf 12.5 TL (Atomic check-and-set, tokenised leases with expiry, holder-only release.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 304.3661 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL 0 0 0 rg (-) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 3 Tm /F1 9.5 Tf 12.5 TL (Hash-chained audit log with verify_chain\(\); documented limits.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 291.8661 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL 0 0 0 rg (-) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 3 Tm /F1 9.5 Tf 12.5 TL (No third-party packages and no network in the core; the container runs as nobody.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 279.3661 cm
+q
+BT 1 0 0 1 0 3 Tm /F1 10 Tf 12 TL 0 0 0 rg (-) Tj ET
+0 0 0 rg
+BT 1 0 0 1 10 3 Tm /F1 9.5 Tf 12.5 TL (CI: Linux, macOS and Windows with Python 3.13 and 3.14; unit tests, demo and a Docker demo on Linux.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 258.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1 Tm /F2 11 Tf 12 TL (Commands) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 242.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Run all tests) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 231.8661 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 8 2.5 Tm /F3 8.5 Tf 11 TL (python3 -m unittest discover -s tests -t .) Tj T* ET
+Q
+q
+1 0 0 1 62.69291 219.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (Where: Terminal or Codespaces \(Python 3.11 or newer\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 203.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Run the offline demo) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 192.8661 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 8 2.5 Tm /F3 8.5 Tf 11 TL (python3 demo.py) Tj T* ET
+Q
+q
+1 0 0 1 62.69291 180.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (Where: Terminal; simulated providers, no network) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 164.8661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 9.5 Tf 12.5 TL (Run the demo in a container) Tj T* ET
+Q
+Q
+q
+1 0 0 1 62.69291 153.8661 cm
+%PreformattedPara
+0 0 0 rg
+BT 1 0 0 1 8 2.5 Tm /F3 8.5 Tf 11 TL (docker compose run --rm --build demo) Tj T* ET
+Q
+q
+1 0 0 1 62.69291 141.3661 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F1 9.5 Tf 12.5 TL (Where: Terminal with Docker) Tj T* ET
+Q
+Q
+ 
+endstream
+endobj
+6 0 obj
+<< /F1 7 0 R /F2 8 0 R /F3 9 0 R >>
+endobj
+7 0 obj
+<< /BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font >>
+endobj
+8 0 obj
+<< /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font >>
+endobj
+9 0 obj
+<< /BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000449 00000 n 
+0000000508 00000 n 
+0000000707 00000 n 
+0000007075 00000 n 
+0000007126 00000 n 
+0000007233 00000 n 
+0000007345 00000 n 
+trailer << /Info 2 0 R /Root 1 0 R /Size 10 /ID [<1f8fe4fdc9b6bf6ad4ae07b290731ddc><31415926535897932384626433832795>] >>
+startxref
+7450
+%%EOF
