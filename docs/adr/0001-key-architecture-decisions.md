@@ -17,7 +17,7 @@ Several model providers may work on the same resource. Two workers must not act 
 5. **Ordered fallback.** `Task.providers` lists providers by preference. Any exception from one is recorded as `FAILED` with the exception class name, and the next provider runs. If all fail, `AllProvidersFailed` is raised. The lease is released in a `finally` block.
 6. **Hash-chained audit log.** Each event stores the previous hash and its own SHA-256 over the previous hash and all fields. `verify_chain()` detects edited or removed rows (`test_tampering_breaks_the_chain`). It cannot detect a truncated tail or a fully rewritten log unless the last hash is stored elsewhere.
 7. **A provider is any `Callable[[str], str]`.** Vendor adapters are deliberately not included.
-8. **Offline demo and container.** `demo.py` uses simulated providers. The image is built from `python:3.13-slim` pulled from the public ECR mirror and runs as `nobody`. CI runs the tests and the demo on Linux, macOS and Windows with Python 3.13 and 3.14, and the Docker demo on Linux.
+8. **Offline demo and container.** `demo.py` uses simulated providers. The image is built from `python:3.15-slim` pulled from the public ECR mirror and runs as `nobody`. CI runs the tests and the demo on Linux, macOS and Windows with Python 3.13 and 3.14, and the Docker demo on Linux.
 
 ## Consequences
 
