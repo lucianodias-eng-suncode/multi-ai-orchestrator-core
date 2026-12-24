@@ -1,12 +1,14 @@
 # Multi-AI Orchestrator Core
 
+**Documents, English · Português · Français:** [Project brief](multi-ai-orchestrator-core-dec-2026.pdf) · [User manual](docs/multi-ai-orchestrator-core-manual-dec-2026.pdf) · [Quick guide](docs/multi-ai-orchestrator-core-quick-guide-dec-2026.pdf)
+
 **Coordinates several LLM providers on shared resources with exclusive leases, ordered fallback and a tamper-evident audit log. Python standard library, SQLite, Docker.**
 
 [![CI](https://github.com/lucianodias-eng-suncode/multi-ai-orchestrator-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lucianodias-eng-suncode/multi-ai-orchestrator-core/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![python](https://img.shields.io/badge/python-%E2%89%A53.11-3776ab) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen) ![storage](https://img.shields.io/badge/storage-SQLite-003b57)
 
 Part of the [engineering portfolio index](https://github.com/lucianodias-eng-suncode/suncode-portfolio). This repository is self-contained. Tested in CI on Linux, macOS and Windows, on Python 3.13 and 3.14, plus a Docker run on Linux.
 
-> Quick guide: [Markdown](docs/multi-ai-orchestrator-overview.md) · [PDF](docs/multi-ai-orchestrator-overview.pdf)
+> Quick guide: [Markdown](docs/multi-ai-orchestrator-overview.md)
 
 **User guide:** [English](docs/USER-GUIDE.md)
 
@@ -105,7 +107,6 @@ One host, one database file. Multiple hosts need a networked coordinator. The ha
 - [Architecture decisions](docs/adr/0001-key-architecture-decisions.md)
 - [Contributing](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md)
-- [Repository brief (PDF)](multi-ai-orchestrator-core-dec-2026.pdf)
 
 ## Contact
 
